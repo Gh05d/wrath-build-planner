@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "Test Scaled Fist",
+  "for": "main",
+  "start": {
+    "race": "Aasimar",
+    "abilityScores": { "Strength": 14, "Dexterity": 16, "Constitution": 12, "Intelligence": 10, "Wisdom": 11, "Charisma": 15 },
+    "alignment": "Lawful Good"
+  },
+  "skills": ["Persuasion", "Mobility", "Perception"],
+  "levels": [
+    { "level": 1, "class": "Monk", "archetype": "Scaled Fist",
+      "picks": [
+        { "in": "Heritage", "pick": "Angelkin (Angel-Blooded)" },
+        { "in": "Background Selection", "pick": ["Regional", "Qadiran Wanderer"] },
+        { "in": "Deity", "pick": "Iomedae" },
+        { "in": "Feat", "pick": ["Skill Focus", "Persuasion"] },
+        { "in": "Scaled Fist Bonus Feat", "pick": "Crane Style" }
+      ]
+    }
+  ]
+}

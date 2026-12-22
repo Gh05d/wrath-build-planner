@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "Test Scaled Fist multiclass",
+  "for": "main",
+  "skills": ["Persuasion", "Mobility", "Perception", "Athletics"],
+  "levels": [
+    { "level": 1, "class": "Fighter" },
+    { "level": 2, "class": "Monk", "archetype": "Scaled Fist",
+      "picks": [ { "in": "Scaled Fist Bonus Feat", "pick": "Crane Style" } ]
+    }
+  ]
+}

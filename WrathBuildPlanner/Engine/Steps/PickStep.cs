@@ -59,8 +59,11 @@ namespace WrathBuildPlanner.Engine.Steps {
                     picked = false;
                     foreach (var pick in pending.Where(p => !p.Done)) {
                         var before = SpellStep.PickedNow(context);
+                        var selectedBefore = SelectedNow(context);
                         if (!Guarded(context, pick)) continue;
                         picked = true;
+                        var dropped = selectedBefore.Except(SelectedNow(context)).ToList();
+                        Logging.Log.Engine.Debug($"selected '{pick.Chain[pick.Position - 1]}'" + (dropped.Count > 0 ? $"; the game dropped: {string.Join(", ", dropped)}" : ""));
                         var lost = before.Except(SpellStep.PickedNow(context)).ToList();
                         if (lost.Count > 0)
                             Logging.Log.Engine.Warn($"selecting '{pick.Chain[pick.Position - 1]}' made the game drop spell picks: {string.Join(", ", lost)} (re-selected by the spell pass)");
@@ -249,6 +252,11 @@ namespace WrathBuildPlanner.Engine.Steps {
             }
             return false;
         }
+
+        // What is selected right now, as "selection=item" blueprint names.
+        static List<string> SelectedNow(ApplyContext context) =>
+            context.State.Selections.Where(s => s.Selected && s.SelectedItem?.Feature != null)
+                .Select(s => $"{(s.Selection as Kingmaker.Blueprints.SimpleBlueprint)?.name}={s.SelectedItem.Feature.name}").ToList();
 
         // Whether a page of that name is part of this level and already filled.
         static bool AnySelected(ApplyContext context, string scope) =>
